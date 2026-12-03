@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saffron Table — Fine Dining Indian Restaurant</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Lora:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --maroon:#4a0e12; --maroon2:#5e151b; --cream:#f7efe0; --cream2:#efe3cb;
+    --gold:#c9a24b; --gold2:#e3c878; --ink:#2b1a12; --muted:#7a6552;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Lora',serif;background:var(--cream);color:var(--ink);line-height:1.65}
+  h1,h2,h3{font-family:'Playfair Display',serif;color:var(--maroon);line-height:1.15}
+  .sans{font-family:'Jost',sans-serif}
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(74,14,18,.97);border-bottom:2px solid var(--gold)}
+  .nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
+  .logo{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;color:var(--cream);letter-spacing:.5px}
+  .logo span{color:var(--gold2)}
+  nav a{color:var(--cream);text-decoration:none;font-family:'Jost',sans-serif;font-size:.86rem;letter-spacing:2px;text-transform:uppercase;margin-left:26px}
+  nav a:hover{color:var(--gold2)}
+  .btn{display:inline-block;background:var(--gold);color:var(--maroon);font-family:'Jost',sans-serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;font-size:.8rem;padding:13px 30px;border-radius:2px;text-decoration:none;border:1px solid var(--gold);transition:.3s}
+  .btn:hover{background:transparent;color:var(--gold)}
+  .btn.dark:hover{color:var(--maroon);background:var(--cream)}
+  /* hero */
+  .hero{background:linear-gradient(160deg,var(--maroon) 0%,var(--maroon2) 55%,#38100f 100%);color:var(--cream);text-align:center;padding:110px 22px 95px;position:relative;overflow:hidden}
+  .hero::before,.hero::after{content:"";position:absolute;border:1px solid rgba(201,162,75,.35);border-radius:50%}
+  .hero::before{width:520px;height:520px;top:-260px;left:-160px}
+  .hero::after{width:640px;height:640px;bottom:-380px;right:-200px}
+  .hero .rule{width:70px;height:2px;background:var(--gold);margin:0 auto 26px}
+  .hero small{font-family:'Jost',sans-serif;letter-spacing:5px;text-transform:uppercase;color:var(--gold2);font-size:.78rem}
+  .hero h1{color:var(--cream);font-size:clamp(2.7rem,6.5vw,4.6rem);font-weight:900;margin:18px 0 8px}
+  .hero h1 em{color:var(--gold2);font-style:italic;font-weight:500}
+  .hero p{max-width:620px;margin:14px auto 34px;color:#e9dcc2;font-size:1.08rem}
+  .hero .meta{margin-top:44px;font-family:'Jost',sans-serif;letter-spacing:2px;font-size:.8rem;text-transform:uppercase;color:#cdbb96}
+  .hero .meta b{color:var(--gold2);font-weight:500}
+  /* sections */
+  section{padding:85px 22px}
+  .wrap{max-width:1150px;margin:auto}
+  .kicker{font-family:'Jost',sans-serif;letter-spacing:4px;text-transform:uppercase;color:var(--gold);font-size:.75rem;text-align:center}
+  .stitle{font-size:clamp(1.9rem,4vw,2.7rem);text-align:center;margin:10px 0 14px;font-weight:700}
+  .sub{color:var(--muted);text-align:center;max-width:640px;margin:0 auto 48px}
+  /* fade-up signature animation */
+  .fade{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s ease}
+  .fade.visible{opacity:1;transform:translateY(0)}
+  /* about */
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .about h2{font-size:2.2rem;margin-bottom:16px}
+  .about p{color:#4c3826;margin-bottom:14px}
+  .plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdf6e3,#e8d5a8 55%,#c9a24b 100%);border:10px solid #fff;box-shadow:0 30px 60px rgba(74,14,18,.25);display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
+  .plate div{font-family:'Playfair Display',serif;color:var(--maroon);font-size:1.35rem;font-style:italic;line-height:1.4}
+  .plate div b{display:block;font-size:2.6rem;font-style:normal;color:var(--gold);margin-bottom:6px}
+  .stats{display:flex;gap:38px;margin-top:26px}
+  .stats div b{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--maroon);display:block}
+  .stats div span{font-family:'Jost',sans-serif;font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  /* menu */
+  .menu-sec{background:var(--maroon);color:var(--cream)}
+  .menu-sec h2{color:var(--cream)} .menu-sec .sub{color:#d8c69c}
+  .menu-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:26px}
+  .dish{background:rgba(247,239,224,.05);border:1px solid rgba(201,162,75,.4);padding:26px;border-radius:4px}
+  .dish h3{color:var(--gold2);font-size:1.25rem;display:flex;justify-content:space-between;gap:12px}
+  .dish h3 .price{color:var(--cream);white-space:nowrap}
+  .dish p{color:#e2d3ae;font-size:.94rem;margin-top:8px}
+  .dish .tag{font-family:'Jost',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:12px;display:block}
+  /* testimonials */
+  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
+  .quote{background:#fff;border-top:4px solid var(--gold);padding:30px;box-shadow:0 12px 30px rgba(74,14,18,.08)}
+  .quote p{font-style:italic;color:#4c3826}
+  .quote .who{margin-top:16px;font-family:'Jost',sans-serif;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--maroon)}
+  .stars{color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+  /* contact */
+  .contact-sec{background:var(--cream2)}
+  .contact{display:grid;grid-template-columns:1fr 1fr;gap:50px}
+  .contact h2{font-size:2rem;margin-bottom:14px}
+  .contact p,.contact li{color:#4c3826}
+  .contact ul{list-style:none;margin-top:10px}
+  .contact li{padding:7px 0;border-bottom:1px dashed #cdbd97}
+  .contact li b{font-family:'Jost',sans-serif;letter-spacing:1px;text-transform:uppercase;font-size:.78rem;color:var(--maroon);display:inline-block;width:110px}
+  form{display:grid;gap:14px}
+  input,textarea,select{font-family:'Jost',sans-serif;padding:13px 15px;border:1px solid #cdbd97;border-radius:2px;background:#fff;font-size:.95rem;width:100%}
+  footer{background:#2a080b;color:#cdbb96;text-align:center;padding:34px 22px;font-family:'Jost',sans-serif;font-size:.85rem;letter-spacing:1px}
+  footer b{color:var(--gold2);font-family:'Playfair Display',serif;font-size:1.1rem;letter-spacing:0}
+  @media(max-width:820px){.about,.contact{grid-template-columns:1fr}nav a{margin-left:14px;font-size:.75rem}.plate{max-width:340px;margin:auto}}
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <div class="logo">Saffron <span>Table</span></div>
+    <nav>
+      <a href="#about">About</a><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="rule"></div>
+  <small>Est. 2009 · Bengaluru</small>
+  <h1>Where Every Meal<br>Becomes a <em>Celebration</em></h1>
+  <p>Slow-cooked dum biryanis, hand-ground spices and recipes guarded by three generations of khansamas — served in a dining room built for lingering.</p>
+  <a class="btn dark" href="#visit">Reserve a Table</a>
+  <div class="meta">Open Daily <b>12 PM – 11 PM</b> &nbsp;·&nbsp; Chef's Tasting <b>Fri – Sun</b></div>
+</div>
+
+<section id="about">
+  <div class="wrap about">
+    <div class="fade">
+      <h2>A kitchen built on patience</h2>
+      <p>Saffron Table began as a six-table eatery near Frazer Town. Fifteen years on, our kitchen still does things the slow way — onions browned in small batches, garam masala pounded fresh every morning, biryani sealed with dough and opened at your table.</p>
+      <p>No shortcuts, no frozen bases. Just fire, time, and recipes written in a notebook older than our head chef.</p>
+      <div class="stats">
+        <div><b>15+</b><span>Years</span></div>
+        <div><b>120+</b><span>Dishes</span></div>
+        <div><b>4.9</b><span>Avg. Rating</span></div>
+      </div>
+    </div>
+    <div class="plate fade"><div><b>✦</b>"The biryani is opened<br>at your table —<br>steam, saffron &amp; silence."</div></div>
+  </div>
+</section>
+
+<section class="menu-sec" id="menu">
+  <div class="wrap">
+    <div class="kicker fade">From the Kitchen</div>
+    <h2 class="stitle fade">Signature Menu</h2>
+    <p class="sub fade">Prices include taxes. Jain and no-onion-garlic preparations available on request.</p>
+    <div class="menu-grid">
+      <div class="dish fade"><h3>Hyderabadi Dum Biryani <span class="price">₹495</span></h3><p>Seeraga samba rice layered with marinated chicken, sealed and slow-cooked on dum.</p><span class="tag">Chef's Signature</span></div>
+      <div class="dish fade"><h3>Old Delhi Butter Chicken <span class="price">₹425</span></h3><p>Charred tandoori chicken folded into a tomato-makhani gravy finished with white butter.</p><span class="tag">Most Loved</span></div>
+      <div class="dish fade"><h3>Galouti Kebab <span class="price">₹385</span></h3><p>Lucknow's melt-in-the-mouth lamb kebab with 21 spices, served on saffron sheermal.</p><span class="tag">Since 2009</span></div>
+      <div class="dish fade"><h3>Paneer Lababdar <span class="price">₹345</span></h3><p>Cottage cheese simmered in a rich onion-tomato masala with kasuri methi and cream.</p><span class="tag">Vegetarian</span></div>
+      <div class="dish fade"><h3>Nizami Handi Veg <span class="price">₹315</span></h3><p>Seasonal vegetables cooked in a sealed handi with whole spices and brown onion paste.</p><span class="tag">Vegetarian</span></div>
+      <div class="dish fade"><h3>Shahi Tukda <span class="price">₹195</span></h3><p>Crisp fried bread soaked in saffron rabri, topped with pistachio and silver varq.</p><span class="tag">Dessert</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="kicker fade">Guest Book</div>
+    <h2 class="stitle fade">Words From Our Tables</h2>
+    <p class="sub fade">Over 40,000 guests served — here's what a few of them said.</p>
+    <div class="quotes">
+      <div class="quote fade"><div class="stars">★★★★★</div><p>"The dum biryani was opened at our table and the whole room went quiet. Best I've had outside Hyderabad — worth every rupee."</p><div class="who">— Priya Raghavan, Food Blogger</div></div>
+      <div class="quote fade"><div class="stars">★★★★★</div><p>"Booked for my parents' 40th anniversary. The staff treated them like royalty and the galouti kebabs genuinely melt in the mouth."</p><div class="who">— Arvind Menon, Regular since 2015</div></div>
+      <div class="quote fade"><div class="stars">★★★★★</div><p>"As a chef myself, I notice technique. Their gravies are built properly — no shortcuts. Saffron Table is the real deal."</p><div class="who">— Chef Daniel Osei, Guest Review</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="contact-sec" id="visit">
+  <div class="wrap contact">
+    <div class="fade">
+      <h2>Visit Us</h2>
+      <p>Walk-ins welcome at lunch. Evenings and weekends are reservation-only for parties above six.</p>
+      <ul>
+        <li><b>Address</b> 14, Residency Road, Bengaluru 560025</li>
+        <li><b>Phone</b> +91 98450 12345</li>
+        <li><b>Email</b> reserve@saffrontable.in</li>
+        <li><b>Hours</b> Mon–Sun, 12:00 PM – 11:00 PM</li>
+      </ul>
+    </div>
+    <form class="fade" onsubmit="event.preventDefault();this.querySelector('button').textContent='Table Requested ✓';">
+      <input type="text" placeholder="Your name" required>
+      <input type="tel" placeholder="Phone number" required>
+      <select><option>2 Guests</option><option>3–4 Guests</option><option>5–8 Guests</option><option>Banquet (9+)</option></select>
+      <textarea rows="3" placeholder="Date, time &amp; any special requests"></textarea>
+      <button class="btn" type="submit" style="cursor:pointer;text-align:center">Request Reservation</button>
+    </form>
+  </div>
+</section>
+
+<footer><b>Saffron Table</b><br>© 2026 Saffron Table · Crafted with fire, time &amp; saffron.</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
