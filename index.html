@@ -20,7 +20,7 @@
   .nav{max-width:1150px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 22px}
   .logo{font-family:'Playfair Display',serif;font-size:1.55rem;font-weight:900;color:var(--cream);letter-spacing:.5px}
   .logo span{color:var(--gold2)}
-  nav a{color:var(--cream);text-decoration:none;font-family:'Jost',sans-serif;font-size:.86rem;letter-spacing:2px;text-transform:uppercase;margin-left:26px}
+  nav a{color:var(--cream);text-decoration:none;font-family:'Jost',sans-serif;font-size:.86rem;letter-spacing:2px;text-transform:uppercase;margin-left:26px;transition:color .3s ease}
   nav a:hover{color:var(--gold2)}
   .btn{display:inline-block;background:var(--gold);color:var(--maroon);font-family:'Jost',sans-serif;font-weight:500;letter-spacing:2px;text-transform:uppercase;font-size:.8rem;padding:13px 30px;border-radius:2px;text-decoration:none;border:1px solid var(--gold);transition:.3s}
   .btn:hover{background:transparent;color:var(--gold)}
@@ -37,6 +37,14 @@
   .hero p{max-width:620px;margin:14px auto 34px;color:#e9dcc2;font-size:1.08rem}
   .hero .meta{margin-top:44px;font-family:'Jost',sans-serif;letter-spacing:2px;font-size:.8rem;text-transform:uppercase;color:#cdbb96}
   .hero .meta b{color:var(--gold2);font-weight:500}
+  .hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.30}
+  .hero-content{position:relative;z-index:2}
+  .hero-content>*{animation:heroIn 1s ease both}
+  .hero-content>*:nth-child(2){animation-delay:.12s}
+  .hero-content>*:nth-child(3){animation-delay:.24s}
+  .hero-content>*:nth-child(4){animation-delay:.36s}
+  .hero-content>*:nth-child(5){animation-delay:.48s}
+  @keyframes heroIn{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
   /* sections */
   section{padding:85px 22px}
   .wrap{max-width:1150px;margin:auto}
@@ -50,8 +58,9 @@
   .about{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
   .about h2{font-size:2.2rem;margin-bottom:16px}
   .about p{color:#4c3826;margin-bottom:14px}
-  .plate{aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fdf6e3,#e8d5a8 55%,#c9a24b 100%);border:10px solid #fff;box-shadow:0 30px 60px rgba(74,14,18,.25);display:flex;align-items:center;justify-content:center;text-align:center;padding:40px}
-  .plate div{font-family:'Playfair Display',serif;color:var(--maroon);font-size:1.35rem;font-style:italic;line-height:1.4}
+  .plate{aspect-ratio:1;border-radius:50%;border:10px solid #fff;box-shadow:0 30px 60px rgba(74,14,18,.25);position:relative;overflow:hidden;display:flex;align-items:flex-end;justify-content:center;text-align:center}
+  .plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .plate div{font-family:'Playfair Display',serif;color:var(--cream);font-size:1.2rem;font-style:italic;line-height:1.4;position:relative;z-index:1;width:100%;padding:70px 36px 30px;background:linear-gradient(transparent,rgba(74,14,18,.92) 48%)}
   .plate div b{display:block;font-size:2.6rem;font-style:normal;color:var(--gold);margin-bottom:6px}
   .stats{display:flex;gap:38px;margin-top:26px}
   .stats div b{font-family:'Playfair Display',serif;font-size:1.9rem;color:var(--maroon);display:block}
@@ -65,6 +74,11 @@
   .dish h3 .price{color:var(--cream);white-space:nowrap}
   .dish p{color:#e2d3ae;font-size:.94rem;margin-top:8px}
   .dish .tag{font-family:'Jost',sans-serif;font-size:.68rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);margin-top:12px;display:block}
+  .dish{transition:transform .35s ease,box-shadow .35s ease}
+  .dish:hover{transform:translateY(-6px);box-shadow:0 18px 34px rgba(0,0,0,.3)}
+  .dish .dish-img{height:160px;margin:-26px -26px 18px;overflow:hidden;border-radius:4px 4px 0 0}
+  .dish .dish-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s ease}
+  .dish:hover .dish-img img{transform:scale(1.08)}
   /* testimonials */
   .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:26px}
   .quote{background:#fff;border-top:4px solid var(--gold);padding:30px;box-shadow:0 12px 30px rgba(74,14,18,.08)}
@@ -97,12 +111,15 @@
 </header>
 
 <div class="hero">
+  <img class="hero-img" src="https://images.pexels.com/photos/30211369/pexels-photo-30211369.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="Elegant dining room of the Saffron Table restaurant">
+  <div class="hero-content">
   <div class="rule"></div>
   <small>Est. 2009 · Bengaluru</small>
   <h1>Where Every Meal<br>Becomes a <em>Celebration</em></h1>
   <p>Slow-cooked dum biryanis, hand-ground spices and recipes guarded by three generations of khansamas — served in a dining room built for lingering.</p>
   <a class="btn dark" href="#visit">Reserve a Table</a>
   <div class="meta">Open Daily <b>12 PM – 11 PM</b> &nbsp;·&nbsp; Chef's Tasting <b>Fri – Sun</b></div>
+  </div>
 </div>
 
 <section id="about">
@@ -117,7 +134,7 @@
         <div><b>4.9</b><span>Avg. Rating</span></div>
       </div>
     </div>
-    <div class="plate fade"><div><b>✦</b>"The biryani is opened<br>at your table —<br>steam, saffron &amp; silence."</div></div>
+    <div class="plate fade"><img loading="lazy" src="https://images.pexels.com/photos/5410401/pexels-photo-5410401.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hyderabadi dum biryani garnished with cashews and herbs"><div><b>✦</b>"The biryani is opened<br>at your table —<br>steam, saffron &amp; silence."</div></div>
   </div>
 </section>
 
@@ -127,12 +144,12 @@
     <h2 class="stitle fade">Signature Menu</h2>
     <p class="sub fade">Prices include taxes. Jain and no-onion-garlic preparations available on request.</p>
     <div class="menu-grid">
-      <div class="dish fade"><h3>Hyderabadi Dum Biryani <span class="price">₹495</span></h3><p>Seeraga samba rice layered with marinated chicken, sealed and slow-cooked on dum.</p><span class="tag">Chef's Signature</span></div>
-      <div class="dish fade"><h3>Old Delhi Butter Chicken <span class="price">₹425</span></h3><p>Charred tandoori chicken folded into a tomato-makhani gravy finished with white butter.</p><span class="tag">Most Loved</span></div>
-      <div class="dish fade"><h3>Galouti Kebab <span class="price">₹385</span></h3><p>Lucknow's melt-in-the-mouth lamb kebab with 21 spices, served on saffron sheermal.</p><span class="tag">Since 2009</span></div>
-      <div class="dish fade"><h3>Paneer Lababdar <span class="price">₹345</span></h3><p>Cottage cheese simmered in a rich onion-tomato masala with kasuri methi and cream.</p><span class="tag">Vegetarian</span></div>
-      <div class="dish fade"><h3>Nizami Handi Veg <span class="price">₹315</span></h3><p>Seasonal vegetables cooked in a sealed handi with whole spices and brown onion paste.</p><span class="tag">Vegetarian</span></div>
-      <div class="dish fade"><h3>Shahi Tukda <span class="price">₹195</span></h3><p>Crisp fried bread soaked in saffron rabri, topped with pistachio and silver varq.</p><span class="tag">Dessert</span></div>
+      <div class="dish fade"><div class="dish-img"><img loading="lazy" src="https://images.pexels.com/photos/12737817/pexels-photo-12737817.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Hyderabadi chicken dum biryani served with raita"></div><h3>Hyderabadi Dum Biryani <span class="price">₹495</span></h3><p>Seeraga samba rice layered with marinated chicken, sealed and slow-cooked on dum.</p><span class="tag">Chef's Signature</span></div>
+      <div class="dish fade"><div class="dish-img"><img loading="lazy" src="https://images.pexels.com/photos/29685054/pexels-photo-29685054.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Butter chicken served in a traditional copper pan"></div><h3>Old Delhi Butter Chicken <span class="price">₹425</span></h3><p>Charred tandoori chicken folded into a tomato-makhani gravy finished with white butter.</p><span class="tag">Most Loved</span></div>
+      <div class="dish fade"><div class="dish-img"><img loading="lazy" src="https://images.pexels.com/photos/9646955/pexels-photo-9646955.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Kebab skewers grilling over charcoal"></div><h3>Galouti Kebab <span class="price">₹385</span></h3><p>Lucknow's melt-in-the-mouth lamb kebab with 21 spices, served on saffron sheermal.</p><span class="tag">Since 2009</span></div>
+      <div class="dish fade"><div class="dish-img"><img loading="lazy" src="https://images.pexels.com/photos/28674541/pexels-photo-28674541.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Paneer tikka simmered in rich tomato gravy"></div><h3>Paneer Lababdar <span class="price">₹345</span></h3><p>Cottage cheese simmered in a rich onion-tomato masala with kasuri methi and cream.</p><span class="tag">Vegetarian</span></div>
+      <div class="dish fade"><div class="dish-img"><img loading="lazy" src="https://images.pexels.com/photos/6599106/pexels-photo-6599106.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Indian curry served with naan and onions"></div><h3>Nizami Handi Veg <span class="price">₹315</span></h3><p>Seasonal vegetables cooked in a sealed handi with whole spices and brown onion paste.</p><span class="tag">Vegetarian</span></div>
+      <div class="dish fade"><div class="dish-img"><img loading="lazy" src="https://images.pexels.com/photos/7449105/pexels-photo-7449105.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Gulab jamun, classic Indian dessert, in a ceramic bowl"></div><h3>Shahi Tukda <span class="price">₹195</span></h3><p>Crisp fried bread soaked in saffron rabri, topped with pistachio and silver varq.</p><span class="tag">Dessert</span></div>
     </div>
   </div>
 </section>
